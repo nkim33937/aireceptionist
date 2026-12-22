@@ -11,7 +11,7 @@ From the `salon-receptionist` folder:
 ```
 node receptionist/build-prompt.js
 ```
-This writes `receptionist/system-prompt.txt` from `salon-data.js`: menu, stylists, hours, and the open times for the next few weeks. **Re-run it the day before each demo**, because the open times are real dates.
+This writes `receptionist/system-prompt.txt` from `web/salon-data.js`: menu, stylists, hours, and the open times for the next few weeks. **Re-run it the day before each demo**, because the open times are real dates.
 
 ## 2. Create the assistant
 1. Sign up at **dashboard.vapi.ai**.
@@ -45,7 +45,7 @@ This writes `receptionist/system-prompt.txt` from `salon-data.js`: menu, stylist
 Then check **Call Logs** for the Korean summary and the transcript.
 
 ## 5. Put it on the website and the deck
-In `salon-data.js`, fill in:
+In `web/salon-data.js`, fill in:
 ```js
 const VOICE_DEMO = {
   phone: "(714) 555-0142",          // your Vapi number

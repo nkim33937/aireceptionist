@@ -2,17 +2,21 @@
 
 Pitch materials for an AI phone receptionist and a redesigned booking website.
 
-| File | What it is |
+## Layout
+
+| Path | What it is |
 |---|---|
-| `index.html` | **Live demo + pitch.** A phone you "call", an AI receptionist that books into the stylists' calendar, the owner's Korean call summary, the customer's text confirmation, and a Korean/English pitch with an ROI calculator. |
-| `site.html` | **Website redesign concept.** Book in 4 taps: service → stylist → time → name. Korean/English toggle. |
+| `web/index.html` | **Live demo + pitch.** A phone you "call", an AI receptionist that books into the stylists' calendar, the owner's Korean call summary, the customer's text confirmation, and a Korean/English pitch with an ROI calculator. |
+| `web/site.html` | **Website redesign concept.** Book in 4 taps: service → stylist → time → name. Korean/English toggle. |
+| `web/salon-data.js` | **The one file to edit:** services, prices, durations, stylists, hours, pricing. The demo, the website, the decks and the receptionist prompt all read from it. |
+| `pitch/` | **10-slide pitch deck** in Korean (`deck.html`, `Salon-Bona-AI-Pitch.pdf`) and English (`deck-en.html`, `Salon-Bona-AI-Pitch-EN.pdf`). Open the HTML to present (← → keys, F for full screen) or send the PDF. Images are in `pitch/img/`. |
 | `receptionist/SETUP.md` | **Live AI receptionist** with a real phone number on Vapi's free tier. Start here (about 15 min). |
 | `receptionist/AIRECEPTIONIST.md` | **Option B:** the open-source AIReceptionist (self-hosted), with a ready Salon Bona config and a Vapi-vs-AIReceptionist comparison. |
-| `receptionist/build-prompt.js` | Generates the receptionist's instructions from `salon-data.js` → `receptionist/system-prompt.txt` (Vapi) and `receptionist/aireceptionist/salon-bona.yaml` (AIReceptionist). |
-| `pitch/deck.html` + `Salon-Bona-AI-Pitch.pdf` (Korean) · `pitch/deck-en.html` + `Salon-Bona-AI-Pitch-EN.pdf` (English) | **10-slide pitch deck** in two versions. Open the HTML to present (← → keys, F for full screen) or send the PDF. |
-| `salon-data.js` | **The one file to edit:** services, prices, durations, stylists, hours, pricing. Both pages read from it. |
+| `receptionist/build-prompt.js` | Generates the receptionist's instructions from `web/salon-data.js` → `receptionist/system-prompt.txt` (Vapi) and `receptionist/aireceptionist/salon-bona.yaml` (AIReceptionist). |
+| `docs/plan.md` | **Where we are:** recommendations, open decisions, and the questions for the owner. |
+| `docs/research/` | Six research reports: booking platforms, the salon and its competitors, voice tech, paid AI receptionists, booking flows, business and pricing. |
 
-Open `index.html` in Chrome (double-click it). No install, no server.
+Open `web/index.html` in Chrome (double-click it). No install, no server.
 
 ## Running the demo in a pitch
 
@@ -29,11 +33,13 @@ Voice input needs Chrome, Edge or Safari. Spoken replies use the browser's built
 
 ## Before showing it: make it real
 
-- [ ] Replace the sample menu, prices and durations in `salon-data.js` with the salon's real ones.
+- [ ] Replace the sample menu, prices and durations in `web/salon-data.js` with the salon's real ones.
 - [ ] Confirm the stylist names. Mr. Lee, Judy and Coco come from public reviews.
 - [ ] Count the missed calls. Ask how many calls go unanswered per day, or check their phone's call log. Put the **real** numbers into the ROI calculator instead of inflating them. Owners trust their own numbers.
 
 ## Going live (after they say yes)
+
+`docs/plan.md` compares this stack with what the research recommends. The main open question is Cal.com versus Square Appointments as the calendar.
 
 **Keep their number.** Their carrier's "forward when busy / no answer" setting sends unanswered calls to a Twilio number, and the AI answers that number. Staff still pick up when they can.
 

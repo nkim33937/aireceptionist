@@ -2,8 +2,9 @@
 
 AI phone receptionist and booking website for Salon Bona, a Korean hair salon in Fullerton, CA. What each file is and how to run the demo: README.md.
 
-- `salon-data.js` is the one source of salon data. After editing it, run `node receptionist/build-prompt.js` to regenerate `receptionist/system-prompt.txt` and `receptionist/aireceptionist/salon-bona.yaml`. Never hand-edit the generated files.
-- Prices, durations and stylist names in `salon-data.js` are samples until the owner confirms them.
+- `web/salon-data.js` is the one source of salon data. After editing it, run `node receptionist/build-prompt.js` to regenerate `receptionist/system-prompt.txt` and `receptionist/aireceptionist/salon-bona.yaml`. Never hand-edit the generated files. The open times are real dates, so the command changes them every day: commit regenerated files only when you mean to update the demo.
+- `web/` holds the browser pages (open the HTML files directly, no server). `pitch/` holds the decks. `docs/plan.md` is the current plan; `docs/research/` holds the reports behind it.
+- Prices, durations and stylist names in `web/salon-data.js` are samples until the owner confirms them.
 
 ## Working together
 

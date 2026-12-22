@@ -1,0 +1,8 @@
+# Brief 03 — Voice agent: AIReceptionist deep dive, Korean voice, phone plumbing
+Output: research/03-voice-agent-tech.md
+
+1. Clone https://github.com/kirklandsig/AIReceptionist into /tmp/aireceptionist (read only, do not run installers that need keys). Read the code. Report: architecture, how config YAML maps to behavior, how booking works, what is missing for Salon Bona (per-service durations, per-stylist calendars, Korean, SMS confirmations, booking-platform tools), license implications (AGPL), how hard to deploy (LiveKit Cloud vs self-host), and per-minute cost estimate. Cite file paths.
+2. Korean speech quality: compare OpenAI Realtime (gpt-realtime), Gemini Live, ElevenLabs Agents, Cartesia, Deepgram (Korean STT support?), Soniox, Retell/Vapi with Korean. Which handle Korean + English code-switching well? Latency? Find benchmarks or user reports.
+3. Missed-call / after-hours plumbing: how does the salon keep its existing number but send unanswered calls to the agent? Conditional call forwarding (busy/no-answer/unreachable) on common carriers (AT&T, Spectrum, Comcast Business, RingCentral, Verizon), porting to Twilio/Telnyx with a ring-staff-first-then-AI flow, time-based routing. Give the concrete setup steps for the top 2 options.
+4. Compliance: California two-party consent for call recording (disclosure line wording), TCPA/A2P 10DLC for confirmation texts (registration steps, timeline, cost), AI disclosure laws relevant in CA.
+5. Monthly cost model for ~300 calls/month at ~3 min average for: AIReceptionist self-host, Vapi, Retell, ElevenLabs Agents, an off-the-shelf salon receptionist (AgentZap etc).

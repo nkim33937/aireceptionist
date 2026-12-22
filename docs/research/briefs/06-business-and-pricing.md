@@ -1,0 +1,11 @@
+# Brief 06 — Business side: what to sell, how to price it, how to pitch it
+Output: research/06-business-and-pricing.md
+
+We are a small forward-deployed team (1–2 engineers) selling to Salon Bona first, then possibly other Korean/Asian salons in Orange County and LA. Read _common.md, research/02-salon-bona-recon.md and research/03-voice-agent-tech.md first.
+
+1. Salon operations map: what runs a small hair salon besides booking? Cover POS and payments, card on file and deposits, client records and color/perm formula cards, staff scheduling, commission vs booth rent payroll, retail product sales and inventory, gift cards, memberships and packages, loyalty/points, reminders and rebooking, review requests and Google Business Profile, Instagram/KakaoTalk marketing, SMS/email marketing, website and SEO, accounting/tax, supplier ordering. For each: typical tool salons use, monthly cost, and how painful it is for a small Korean-owned salon. Rank by likely value to Salon Bona.
+2. Pricing benchmarks for what we'd sell: (a) agency/freelancer prices for salon websites and booking setup, (b) AI receptionist pricing (AgentZap, My AI Front Desk, Goodcall, Rosie, Smith.ai, Dialzara, etc.), (c) "done-for-you" local business automation retainers, (d) SaaS salon software tiers. Give setup fee and monthly ranges with sources.
+3. Packaging: propose a wedge offer + upsell ladder (e.g., free/cheap missed-call text-back or AI receptionist pilot -> booking site -> reminders/reviews/rebooking -> marketing -> retail/products). What do agencies that sell to small local businesses (salons, restaurants, nail salons) do? Performance pricing (per booking) vs flat monthly vs setup+retainer. What ROI story works (missed calls x average ticket)? Do the math for Salon Bona with stated assumptions.
+4. How to pitch: how are AI receptionists and salon software sold to small owners (in person, demos, free trials, call-their-own-line demo)? What objections do Korean/immigrant small business owners typically raise (cost, trust, language, "my customers like calling", tech comfort, data/privacy)? Suggested pitch script in English with Korean phrases, and a one-page offer outline.
+5. Note any tie-in with a hair care products business (retail add-on, product recommendations after service).
+End with "## Recommendation for Salon Bona" and "## Open questions for the owner".
