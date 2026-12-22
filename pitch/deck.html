@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>살롱 보나 AI 예약 안내원 제안</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root{--bg:#fbf8f4;--ink:#1d1915;--muted:#6f665c;--line:#e8e1d7;--accent:#8a5a2b;--soft:#f3e8da;--ok:#2f7a4f;--oksoft:#e3f2e8}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#2a2520}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;color:var(--ink);word-break:keep-all}
+  .slide{width:1280px;height:720px;background:var(--bg);position:relative;overflow:hidden;padding:64px 80px;display:flex;flex-direction:column;margin:0 auto 24px}
+  .slide .en{color:var(--muted);font-weight:400}
+  .kicker{font-size:15px;letter-spacing:.14em;color:var(--accent);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:60px;line-height:1.15;margin:0 0 18px}
+  h2{font-size:40px;line-height:1.2;margin:0 0 6px}
+  h2 + .en{font-size:20px;margin:0 0 34px}
+  .num{position:absolute;right:40px;bottom:28px;font-size:13px;color:#b5ab9f}
+  .brand{position:absolute;left:80px;bottom:28px;font-size:13px;letter-spacing:.18em;font-weight:700;color:#b5ab9f}
+  ul.big{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:22px}
+  ul.big li{font-size:25px;line-height:1.35;display:flex;gap:18px;align-items:flex-start}
+  ul.big li .ic{flex:0 0 46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:24px}
+  ul.big li small{display:block;font-size:17px;color:var(--muted);margin-top:3px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1;min-height:0}
+  .shot{border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(50,30,10,.14);max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+  .center{display:flex;align-items:center;justify-content:center;min-height:0}
+  .flow{display:flex;align-items:stretch;gap:14px;margin-top:10px}
+  .flow .b{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;font-size:22px;line-height:1.35}
+  .flow .b small{display:block;color:var(--muted);font-size:16px;margin-top:6px}
+  .flow .b .n{font-size:15px;color:var(--accent);font-weight:700;margin-bottom:8px}
+  .flow .arrow{display:grid;place-items:center;font-size:28px;color:#c4b8a9}
+  .callout{margin-top:30px;background:var(--ink);color:#fff;border-radius:18px;padding:22px 28px;font-size:22px}
+  .callout small{color:#cbbfb1;font-size:17px;display:block;margin-top:4px}
+  table{border-collapse:collapse;width:100%;font-size:22px}
+  th,td{padding:16px 18px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:16px;color:var(--muted);font-weight:600}
+  tr.hl td{background:var(--oksoft);font-weight:700}
+  .note{font-size:16px;color:var(--muted);margin-top:16px}
+  .price{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .price .p{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+  .price .big{font-size:56px;font-weight:800;margin:6px 0 10px}
+  .price .p div.l{font-size:18px;color:var(--muted)}
+  .price ul{margin:0;padding-left:20px;font-size:19px;line-height:1.6}
+  .trial{margin-top:26px;background:var(--oksoft);border-radius:18px;padding:20px 28px;font-size:24px;font-weight:700;color:#1f5a38}
+  .trial small{display:block;font-weight:400;font-size:17px;color:#3c6b4f;margin-top:4px}
+  .phone-big{font-size:84px;font-weight:800;letter-spacing:.01em;margin:10px 0 6px}
+  .title-art{position:absolute;right:-120px;top:-80px;width:620px;height:880px;border-radius:300px;background:
+     radial-gradient(circle at 30% 25%,#e9cfae 0,transparent 45%),radial-gradient(circle at 75% 70%,#c99b6b 0,transparent 50%),linear-gradient(160deg,#f3e3cf,#b88458);transform:rotate(12deg)}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .steps3 .s{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+  .steps3 .s .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;margin-bottom:16px}
+  .steps3 .s b{font-size:24px;display:block;margin-bottom:6px}
+  .steps3 .s span{font-size:17px;color:var(--muted)}
+  .hint{display:none;position:fixed;bottom:12px;left:50%;transform:translateX(-50%);color:#bfb4a6;font:13px sans-serif}
+  @media print{ html,body{background:none} .slide{margin:0;page-break-after:always} .hint{display:none} }
+  @media screen{ body.present .slide{display:none;margin:0;position:absolute;left:50%;top:50%;transform-origin:center} body.present .slide.on{display:flex} body.present{height:100vh;overflow:hidden} body.present .hint{display:block} }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide">
+  <div class="title-art"></div>
+  <div style="margin-top:auto;margin-bottom:auto;max-width:700px;position:relative">
+    <div class="kicker">살롱 보나 · Salon Bona</div>
+    <h1>24시간, 어떤 언어로든<br>예약 전화를 받는<br>AI 안내원</h1>
+    <p style="font-size:24px;color:var(--muted);margin:0 0 34px">An AI receptionist that answers every booking call, 24/7, in any language.</p>
+    <p style="font-size:18px;margin:0" contenteditable="true">제안: <b>[이름]</b> · [전화번호] · 2026년 12월</p>
+  </div>
+  <div class="num">1</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">지금의 문제 · The problem</div>
+  <h2>전화 한 통 한 통이 시간과 매출입니다</h2>
+  <p class="en">Every call costs either a stylist's time or a booking.</p>
+  <ul class="big">
+    <li><span class="ic">✂️</span><div>전화가 올 때마다 시술 중인 디자이너가 손을 멈춰야 합니다.<small>Every call interrupts a stylist mid-service.</small></div></li>
+    <li><span class="ic">🌙</span><div>저녁과 일요일 전화는 받을 수 없고, 많은 고객이 다른 미용실에 예약합니다.<small>Calls after hours and on Sundays go unanswered, and many of those callers book elsewhere.</small></div></li>
+    <li><span class="ic">📅</span><div>한 달 치 예약이 차 있어서, 취소된 자리를 채우기가 어렵습니다.<small>Booked a month out, so cancellations are hard to refill.</small></div></li>
+    <li><span class="ic">🌏</span><div>영어나 다른 언어로 걸려 오는 전화는 응대가 부담됩니다.<small>Calls in English and other languages are a burden for staff.</small></div></li>
+  </ul>
+  <div class="brand">SALON BONA</div><div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">해결 · The solution</div>
+  <div class="cols" style="grid-template-columns:.8fr 1.2fr;gap:36px">
+    <div>
+      <h2>AI 안내원이<br>대신 받고, 예약합니다</h2>
+      <p class="en">The AI picks up, talks to the caller and books them in.</p>
+      <ul class="big" style="gap:18px">
+        <li style="font-size:21px"><span class="ic">🗣️</span><div>고객이 쓰는 언어로 자연스럽게 대화<small>Natural conversation in the caller's language</small></div></li>
+        <li style="font-size:21px"><span class="ic">💇</span><div>시술·디자이너·시간을 묻고 빈 시간에 예약<small>Asks service, stylist and time, then books an open slot</small></div></li>
+        <li style="font-size:21px"><span class="ic">⏳</span><div>자리가 없으면 취소 대기자로 등록<small>Adds callers to a cancellation waitlist</small></div></li>
+      </ul>
+    </div>
+    <div class="center"><img class="shot" src="img/1-receptionist-demo.png" alt="AI receptionist demo"></div>
+  </div>
+  <div class="brand">SALON BONA</div><div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">원장님이 받는 것 · What the owner gets</div>
+  <div class="cols" style="grid-template-columns:.85fr 1.15fr;gap:36px">
+    <div>
+      <h2>모든 통화를<br>한국어로 요약해 드립니다</h2>
+      <p class="en">A Korean summary of every call, whatever language the caller spoke.</p>
+      <ul class="big" style="gap:18px">
+        <li style="font-size:21px"><span class="ic">📋</span><div>누가, 무슨 시술을, 언제, 어느 선생님께<small>Who, what service, when, which stylist</small></div></li>
+        <li style="font-size:21px"><span class="ic">💬</span><div>고객에게는 고객 언어로 확인 문자 자동 발송<small>The customer gets a text confirmation in their language</small></div></li>
+        <li style="font-size:21px"><span class="ic">☎️</span><div>어려운 문의는 메시지로 받아 두기<small>Takes a message for anything complicated</small></div></li>
+      </ul>
+    </div>
+    <div class="center"><img class="shot" src="img/notifications.png" alt="Korean owner summary and customer text"></div>
+  </div>
+  <div class="brand">SALON BONA</div><div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">작동 방식 · How it works</div>
+  <h2>전화번호는 그대로, 설정만 하나</h2>
+  <p class="en">Keep your number. Just forward the calls you can't answer.</p>
+  <div class="flow">
+    <div class="b"><div class="n">1</div>고객이 기존 번호로 전화<small>Customer calls (714) 519-3161 as usual</small></div>
+    <div class="arrow">→</div>
+    <div class="b"><div class="n">2</div>직원이 못 받거나 영업시간 외<small>Staff are busy, or the salon is closed</small></div>
+    <div class="arrow">→</div>
+    <div class="b"><div class="n">3</div>AI가 받아서 예약<small>The AI answers and books</small></div>
+    <div class="arrow">→</div>
+    <div class="b"><div class="n">4</div>예약표 등록 + 문자 발송<small>Calendar updated, text sent</small></div>
+  </div>
+  <div class="callout">직원이 받을 수 있을 때는 지금처럼 직접 받으시면 됩니다.<small>When staff can pick up, nothing changes. The AI only takes the calls that would have been missed.</small></div>
+  <div class="brand">SALON BONA</div><div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" style="background:var(--ink);color:#fff">
+  <div class="kicker" style="color:#e2b98a">라이브 데모 · Try it live</div>
+  <div style="margin:auto 0">
+    <h2 style="font-size:46px">지금 직접 전화해 보세요</h2>
+    <p style="font-size:22px;color:#cbbfb1;margin:0">Call now and book in Korean, English, Spanish or any language.</p>
+    <div class="phone-big" id="demoPhone">(데모 번호)</div>
+    <p style="font-size:20px;color:#cbbfb1;margin:0">예: “안녕하세요, 다음 주에 펌 하고 싶은데요. 주디 선생님 되나요?”</p>
+  </div>
+  <div class="brand" style="color:#6f665c">SALON BONA</div><div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kicker">다음 단계 · Also available</div>
+  <h2>예약이 바로 되는 새 웹사이트</h2>
+  <p class="en">A new website where customers book a stylist in 4 taps: service → stylist → time → name.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0">
+    <div class="center"><img class="shot" src="img/3-website-home.png" alt="Website home"></div>
+    <div class="center"><img class="shot" src="img/4-website-booking.png" alt="Website booking"></div>
+  </div>
+  <div class="brand">SALON BONA</div><div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">수익 계산 · The numbers</div>
+  <h2>놓친 전화만 잡아도 한 달이면 회수</h2>
+  <p class="en">Catching missed calls alone pays back the setup in about a month.</p>
+  <table id="roi">
+    <thead><tr><th>하루 놓치는 전화 · Missed calls/day</th><th>추가 예약/월 · Bookings</th><th>추가 매출/월 · Revenue</th><th>월 이용료 제외 · Net</th><th>설치비 회수 · Payback</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="note">가정: 놓친 전화의 50%가 예약으로 이어지고, 평균 시술 금액 $40, 주 7일 (영업시간 외 포함). 원장님 실제 숫자로 다시 계산해 드립니다.<br>Assumes 50% of missed calls would have booked, a $40 average ticket, 7 days a week including after hours. We'll redo this with your real numbers.</p>
+  <div class="brand">SALON BONA</div><div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kicker">비용 · Pricing</div>
+  <h2>간단한 비용</h2>
+  <p class="en">Simple pricing.</p>
+  <div class="price">
+    <div class="p"><div class="l">설치비 (1회) · Setup, one time</div><div class="big" id="pSetup"></div>
+      <ul><li>메뉴·디자이너·영업시간 세팅</li><li>전화 착신 연결, 예약표 연동</li><li>한국어 안내 멘트 맞춤 제작</li></ul></div>
+    <div class="p"><div class="l">월 관리비 · Monthly</div><div class="big" id="pMonth"></div>
+      <ul><li>전화 회선·AI 사용료 포함</li><li>메뉴·가격 변경, 관리</li><li>문의 시 바로 지원</li></ul></div>
+  </div>
+  <div class="trial">먼저 2주 무료 체험<small>Start with a free 2-week trial. See how many calls and bookings it catches before you decide.</small></div>
+  <div class="brand">SALON BONA</div><div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kicker">다음 단계 · Next steps</div>
+  <h2>시작은 이렇게</h2>
+  <p class="en">How we'd start.</p>
+  <div class="steps3">
+    <div class="s"><div class="n">1</div><b>메뉴·가격 확인</b><span>시술, 소요 시간, 디자이너 일정을 알려 주세요. (30분)<br>Share your menu, service times and stylist schedules.</span></div>
+    <div class="s"><div class="n">2</div><b>2주 무료 체험</b><span>받지 못한 전화만 AI로 연결해서 테스트합니다.<br>Only missed calls go to the AI during the trial.</span></div>
+    <div class="s"><div class="n">3</div><b>결과 보고 결정</b><span>AI가 받은 전화와 예약 건수를 보고 결정하세요.<br>Decide based on the calls and bookings it caught.</span></div>
+  </div>
+  <p style="font-size:22px;margin-top:40px" contenteditable="true">문의: <b>[이름]</b> · [전화번호] · [이메일]</p>
+  <div class="brand">SALON BONA</div><div class="num">10</div>
+</section>
+
+<div class="hint">← → to move · F for full screen · Ctrl/Cmd+P to save as PDF</div>
+
+<script src="../salon-data.js"></script>
+<script>
+  // live numbers from salon-data.js
+  const money = (n) => (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString();
+  document.getElementById("pSetup").textContent = money(PRICING.setup);
+  document.getElementById("pMonth").textContent = money(PRICING.monthly) + " / 월";
+  if (VOICE_DEMO.phone) document.getElementById("demoPhone").textContent = VOICE_DEMO.phone;
+  const rows = [1, 2, 3].map(calls => {
+    const bookings = calls * 7 * 4.33 * 0.5, revenue = bookings * 40, net = revenue - PRICING.monthly;
+    const pay = net > 0 ? PRICING.setup / net : null;
+    return `<tr class="${calls === 2 ? "hl" : ""}"><td>${calls}건${calls === 2 ? " (기본 · base case)" : calls === 1 ? " (보수적 · conservative)" : ""}</td><td>${Math.round(bookings)}건</td><td>${money(revenue)}</td><td>${money(net)}</td><td>${pay ? (pay < 1 ? "1개월 이내" : "약 " + pay.toFixed(1) + "개월") : "—"}</td></tr>`;
+  });
+  document.querySelector("#roi tbody").innerHTML = rows.join("");
+
+  // presenter mode (screen only): one slide at a time, scaled to fit
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = 0;
+  const present = !matchMedia("print").matches && !location.search.includes("all");
+  function fit() {
+    if (!present) return;
+    document.body.classList.add("present");
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    slides.forEach((el, k) => { el.classList.toggle("on", k === i); el.style.transform = `translate(-50%,-50%) scale(${s})`; });
+  }
+  addEventListener("resize", fit);
+  addEventListener("keydown", (e) => {
+    if (e.target.isContentEditable) return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) i = Math.min(i + 1, slides.length - 1);
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) i = Math.max(i - 1, 0);
+    else if (e.key === "f" || e.key === "F") document.documentElement.requestFullscreen?.();
+    else return;
+    e.preventDefault(); fit();
+  });
+  addEventListener("click", (e) => { if (e.target.isContentEditable || e.target.closest("a")) return; i = Math.min(i + 1, slides.length - 1); fit(); });
+  addEventListener("beforeprint", () => { document.body.classList.remove("present"); slides.forEach(el => el.style.transform = ""); });
+  addEventListener("afterprint", fit);
+  fit();
+</script>
+</body>
+</html>

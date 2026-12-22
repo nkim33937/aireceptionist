@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Bona · 살롱 보나 — website concept</title>
+<style>
+  :root{--bg:#fbf8f4;--ink:#1d1915;--muted:#6f665c;--line:#e8e1d7;--accent:#8a5a2b;--soft:#f3e8da;--ok:#2f7a4f}
+  *{box-sizing:border-box}
+  body{margin:0;word-break:keep-all;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .demo-bar{background:var(--ink);color:#e9e2d8;font-size:13px;text-align:center;padding:7px}
+  .demo-bar a{color:#fff}
+  header{position:sticky;top:0;z-index:10;background:rgba(251,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{font-weight:700;letter-spacing:.18em;font-size:17px}
+  .logo small{letter-spacing:0;font-weight:400;color:var(--muted);margin-left:8px;font-size:14px}
+  header nav{display:flex;gap:22px;align-items:center;font-size:15px}
+  header nav a{text-decoration:none;color:var(--muted)}
+  @media (max-width:760px){header nav a.hide-m{display:none}}
+  .btn{display:inline-block;border:none;background:var(--ink);color:#fff;border-radius:999px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .btn.sm{padding:7px 14px;font-size:14px}
+  .btn:disabled{opacity:.35;cursor:default}
+  .lang{border:1px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer}
+
+  .hero{padding:70px 0 50px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  @media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}}
+  .hero h1{font-size:46px;line-height:1.12;margin:0 0 16px;letter-spacing:-.01em}
+  .hero p{color:var(--muted);font-size:18px;margin:0 0 26px}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-art{aspect-ratio:4/5;border-radius:28px;background:
+     radial-gradient(circle at 30% 25%,#e9cfae 0,transparent 45%),
+     radial-gradient(circle at 75% 70%,#c99b6b 0,transparent 50%),
+     linear-gradient(160deg,#f3e3cf,#b88458);position:relative;overflow:hidden}
+  .hero-art .badge{position:absolute;left:18px;bottom:18px;right:18px;background:rgba(255,255,255,.92);border-radius:16px;padding:14px 16px;font-size:14px}
+  .hero-art .badge b{font-size:15px}
+  .rating{display:flex;gap:10px;align-items:center;margin-top:22px;color:var(--muted);font-size:14px}
+  .stars{color:#d59a2a;letter-spacing:2px}
+
+  section{padding:56px 0}
+  section h2{font-size:30px;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 26px}
+
+  /* booking widget */
+  .book{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 12px 40px rgba(60,40,20,.06)}
+  .steps{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+  .steps span{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg);color:var(--muted);cursor:default}
+  .steps span.on{background:var(--ink);color:#fff}
+  .steps span.done{background:var(--soft);color:var(--accent);cursor:pointer}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .opt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;text-align:left;font:inherit;cursor:pointer;transition:.12s}
+  .opt:hover{border-color:var(--accent);background:#fffaf3}
+  .opt.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+  .opt b{display:block}
+  .opt .m{color:var(--muted);font-size:14px}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;margin-bottom:8px}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .day{border:1px solid var(--line);border-radius:14px;padding:12px}
+  .day h4{margin:0 0 8px;font-size:14px}
+  .times{display:flex;flex-wrap:wrap;gap:6px}
+  .time{border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:#fff;font:inherit;font-size:14px;cursor:pointer}
+  .time:hover{border-color:var(--accent)}
+  .time small{color:var(--muted)}
+  .earliest{display:inline-block;font-size:12px;background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px}
+  @media (max-width:600px){.form{grid-template-columns:1fr}}
+  .form label{display:flex;flex-direction:column;font-size:14px;color:var(--muted);gap:5px}
+  .form input,.form select,.form textarea{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .summary{background:var(--bg);border-radius:14px;padding:14px 16px;margin:0 0 16px;font-size:15px}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+  .done-box{text-align:center;padding:26px 10px}
+  .done-box .check{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
+  .waitlist{font-size:14px;color:var(--muted);margin-top:14px}
+  .waitlist button{background:none;border:none;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+
+  /* menu */
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  @media (max-width:760px){.menu{grid-template-columns:1fr}}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .item .n{font-weight:600}
+  .item .d{color:var(--muted);font-size:14px}
+  .item .r{display:flex;align-items:center;gap:12px;white-space:nowrap}
+
+  .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .member{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .member .avatar{width:64px;height:64px;font-size:24px}
+  .member h3{margin:4px 0 2px}
+  .member p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:760px){.visit{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .hours div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .hours div.today{font-weight:700}
+  .ai-call{background:var(--ink);color:#fff;border-radius:18px;padding:22px}
+  .ai-call p{color:#d8cfc3}
+  .hidden-ai{display:none!important}
+  .fab{position:fixed;right:20px;bottom:20px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .fab.live{background:#c0392b}
+  footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="demo-bar">Website concept for pitching. This is not the salon's official site. <a href="index.html">← AI receptionist demo &amp; pitch</a></div>
+<header>
+  <div class="wrap">
+    <div class="logo">SALON BONA<small>살롱 보나</small></div>
+    <nav>
+      <a href="#services" class="hide-m" data-t="navServices"></a>
+      <a href="#team" class="hide-m" data-t="navTeam"></a>
+      <a href="#visit" class="hide-m" data-t="navVisit"></a>
+      <button class="lang" id="langBtn"></button>
+      <a href="#book" class="btn sm" data-t="bookNow"></a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1 data-t="heroH"></h1>
+      <p data-t="heroP"></p>
+      <div class="ctas">
+        <a href="#book" class="btn" data-t="bookOnline"></a>
+        <a href="tel:+17145193161" class="btn ghost" data-t="callUs"></a>
+      </div>
+      <div class="rating"><span class="stars">★★★★½</span><span data-t="rating"></span></div>
+    </div>
+    <div class="hero-art">
+      <div class="badge"><b data-t="badgeH"></b><br><span data-t="badgeP"></span></div>
+    </div>
+  </div>
+</div>
+
+<section id="book">
+  <div class="wrap">
+    <h2 data-t="bookH"></h2>
+    <p class="sub" data-t="bookSub"></p>
+    <div class="book">
+      <div class="steps" id="steps"></div>
+      <div id="stepBody"></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2 data-t="menuH"></h2>
+    <p class="sub" data-t="menuSub"></p>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2 data-t="teamH"></h2>
+    <p class="sub" data-t="teamSub"></p>
+    <div class="team" id="teamList"></div>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:10px">
+  <div class="wrap">
+    <h2 data-t="visitH"></h2>
+    <p class="sub">1917 W Malvern Ave, Fullerton, CA 92833 · <a href="https://maps.google.com/?q=1917+W+Malvern+Ave+Fullerton+CA+92833" target="_blank" rel="noopener" data-t="directions"></a></p>
+    <div class="visit">
+      <div class="panel hours" id="hours"></div>
+      <div class="ai-call">
+        <h3 style="margin-top:0" data-t="aiH"></h3>
+        <p data-t="aiP"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="aiPhone" href="tel:+17145193161" class="btn" style="background:#fff;color:var(--ink)">(714) 519-3161</a>
+          <button id="aiTalk" class="btn ghost hidden-ai" style="color:#fff;border-color:#fff"></button>
+        </div>
+        <p id="aiState" class="small" style="margin:10px 0 0;font-size:13px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<button id="fab" class="btn fab hidden-ai"></button>
+<footer>© Salon Bona · Fullerton, CA · <span data-t="footer"></span></footer>
+
+<script src="salon-data.js"></script>
+<script>
+const TXT = {
+  ko: {
+    navServices: "시술 메뉴", navTeam: "디자이너", navVisit: "오시는 길", bookNow: "예약하기", langBtn: "English",
+    heroH: "원하는 디자이너, 원하는 시간에.", heroP: "풀러턴 한인 미용실 살롱 보나. 30초면 온라인으로 바로 예약하실 수 있어요.",
+    bookOnline: "온라인 예약", callUs: "전화 예약 (24시간)", rating: "Yelp 평점 4.5 · 리뷰 88개",
+    badgeH: "24시간 예약 가능", badgeP: "온라인이나 전화로, 한국어 · English · Español · Tiếng Việt · 中文",
+    bookH: "예약하기", bookSub: "시술, 디자이너, 시간만 고르시면 끝. 확인 문자를 바로 보내 드려요.",
+    steps: ["시술", "디자이너", "날짜·시간", "예약 정보"],
+    pickService: "어떤 시술을 원하세요?", pickStylist: "디자이너를 선택하세요", anyone: "상관없음", anyoneD: "가장 빠른 시간으로",
+    pickTime: "가능한 시간", earliest: "가장 빠름", details: "예약 정보 입력",
+    name: "성함", phone: "휴대폰 번호", note: "요청 사항 (선택)", notePh: "예: 지난번과 같은 스타일로",
+    pref: "문자 언어", back: "← 이전", confirm: "예약 확정", min: "분",
+    doneH: "예약이 완료되었습니다!", doneP: (p) => `${p} 번호로 확인 문자를 보냈어요. 변경이나 취소는 문자에 답장하시면 됩니다.`, again: "다른 예약하기",
+    noTimes: "이 기간에는 빈 시간이 없어요.", waitTxt: "원하시는 시간이 너무 늦나요?", waitBtn: "취소 대기 신청하기",
+    waitDone: "대기자 명단에 등록했어요. 더 빠른 자리가 나면 바로 문자 드릴게요.",
+    menuH: "시술 메뉴", menuSub: "가격은 예시입니다. 기장과 모발 상태에 따라 달라질 수 있어요.", book: "예약",
+    teamH: "디자이너", teamSub: "원하는 선생님을 골라 바로 예약하세요.", bookWith: (n) => `${n} 예약`,
+    roles: { lee: "원장 · 커트, 펌 전문", judy: "펌 · 커트 전문", coco: "염색 · 스타일링" },
+    visitH: "오시는 길 · 영업시간", directions: "지도 보기", closed: "휴무",
+    days: ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"],
+    aiH: "언제든 전화 주세요", talk: "🎙️ AI 안내원과 바로 통화", endTalk: "통화 종료", connecting: "연결 중… 마이크 사용을 허용해 주세요.", live: "통화 중 · 편하게 말씀하세요 (어떤 언어든 괜찮아요)", aiP: "영업시간이 아니어도 AI 안내원이 한국어, 영어 등 원하시는 언어로 예약을 도와드려요.",
+    footer: "웹사이트 시안 (데모)",
+  },
+  en: {
+    navServices: "Services", navTeam: "Stylists", navVisit: "Visit", bookNow: "Book now", langBtn: "한국어",
+    heroH: "Your stylist. Your time.", heroP: "A Korean hair salon in Fullerton. Book online in about 30 seconds.",
+    bookOnline: "Book online", callUs: "Call to book (24/7)", rating: "4.5 on Yelp · 88 reviews",
+    badgeH: "Book any time, day or night", badgeP: "Online or by phone, in 한국어 · English · Español · Tiếng Việt · 中文",
+    bookH: "Book an appointment", bookSub: "Pick a service, a stylist and a time. We'll text you a confirmation right away.",
+    steps: ["Service", "Stylist", "Date & time", "Your details"],
+    pickService: "What would you like?", pickStylist: "Choose a stylist", anyone: "No preference", anyoneD: "Earliest available",
+    pickTime: "Available times", earliest: "Earliest", details: "Your details",
+    name: "Name", phone: "Mobile number", note: "Notes (optional)", notePh: "e.g. same style as last time",
+    pref: "Text me in", back: "← Back", confirm: "Confirm booking", min: "min",
+    doneH: "You're booked!", doneP: (p) => `We texted a confirmation to ${p}. Reply to that text to change or cancel.`, again: "Make another booking",
+    noTimes: "No openings in this period.", waitTxt: "Are these too far out?", waitBtn: "Join the cancellation waitlist",
+    waitDone: "You're on the waitlist. We'll text you as soon as an earlier time opens.",
+    menuH: "Services & prices", menuSub: "Sample prices. Final price depends on hair length and condition.", book: "Book",
+    teamH: "Our stylists", teamSub: "Pick your stylist and book straight away.", bookWith: (n) => `Book with ${n}`,
+    roles: { lee: "Owner · cuts & perms", judy: "Perms & cuts", coco: "Color & styling" },
+    visitH: "Visit us · Hours", directions: "Get directions", closed: "Closed",
+    days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    aiH: "Call any time", talk: "🎙️ Talk to our AI receptionist", endTalk: "End call", connecting: "Connecting… allow microphone access.", live: "Live · just talk (any language)", aiP: "Even when we're closed, our AI receptionist books appointments in Korean, English and other languages.",
+    footer: "Website concept (demo)",
+  },
+};
+const COLORS = { lee: "#8a5a2b", judy: "#b0705a", coco: "#5b6f8a" };
+let L = "ko";
+const t = (k) => TXT[L][k];
+const nm = (o) => o.name[L] || o.name.en;
+const fmt = (d, o) => new Intl.DateTimeFormat(L === "ko" ? "ko-KR" : "en-US", o).format(d);
+const durTxt = (m) => L === "ko" ? (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + (m % 60) + "분" : ""}` : `${m}분`) : (m >= 60 ? `${Math.floor(m / 60)} hr${m % 60 ? " " + (m % 60) + " min" : ""}` : `${m} min`);
+
+// ---------- booking state ----------
+let B = { step: 0, service: null, stylist: null, slot: null, waitlisted: false, done: false };
+function go(step) { B.step = step; renderBook(); document.getElementById("book").scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+function renderBook() {
+  const steps = document.getElementById("steps");
+  steps.innerHTML = t("steps").map((s, i) => `<span class="${i === B.step && !B.done ? "on" : i < B.step || B.done ? "done" : ""}" data-s="${i}">${i + 1}. ${s}</span>`).join("");
+  steps.querySelectorAll(".done").forEach(el => el.onclick = () => { if (!B.done) { B.step = +el.dataset.s; renderBook(); } });
+  const body = document.getElementById("stepBody");
+
+  if (B.done) {
+    const svc = SERVICES.find(s => s.id === B.service); const sty = STYLISTS.find(s => s.id === B.slot.stylist);
+    body.innerHTML = `<div class="done-box"><div class="check">✓</div><h3 style="margin:0 0 6px">${t("doneH")}</h3>
+      <p style="margin:0 0 6px"><b>${nm(svc)}</b> · ${nm(sty)} · ${fmt(B.slot.start, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}</p>
+      <p class="sub">${t("doneP")(esc(B.phone))}</p><button class="btn ghost" id="again">${t("again")}</button></div>`;
+    document.getElementById("again").onclick = () => { B = { step: 0 }; renderBook(); };
+    return;
+  }
+  if (B.step === 0) {
+    body.innerHTML = `<h3 style="margin-top:0">${t("pickService")}</h3><div class="opts">` + SERVICES.map(s =>
+      `<button class="opt ${B.service === s.id ? "sel" : ""}" data-id="${s.id}"><b>${nm(s)}</b><span class="m">${durTxt(s.min)} · ${s.price}</span></button>`).join("") + `</div>`;
+    body.querySelectorAll(".opt").forEach(b => b.onclick = () => { B.service = b.dataset.id; B.slot = null; go(B.stylist ? 2 : 1); });
+  }
+  if (B.step === 1) {
+    body.innerHTML = `<h3 style="margin-top:0">${t("pickStylist")}</h3><div class="opts">` +
+      STYLISTS.map(s => `<button class="opt ${B.stylist === s.id ? "sel" : ""}" data-id="${s.id}"><div class="avatar" style="background:${COLORS[s.id]}">${s.name.en[0] === "M" ? "L" : s.name.en[0]}</div><b>${nm(s)}</b><span class="m">${t("roles")[s.id]}</span></button>`).join("") +
+      `<button class="opt ${B.stylist === "any" ? "sel" : ""}" data-id="any"><div class="avatar" style="background:#bbb">★</div><b>${t("anyone")}</b><span class="m">${t("anyoneD")}</span></button></div>` + back();
+    body.querySelectorAll(".opt").forEach(b => b.onclick = () => { B.stylist = b.dataset.id; B.slot = null; go(2); });
+  }
+  if (B.step === 2) {
+    const slots = findSlots(B.service, B.stylist, 60);
+    const byDay = {}; slots.forEach(s => (byDay[s.day] ||= []).push(s));
+    const dayKeys = Object.keys(byDay).slice(0, 6);
+    const anyMode = B.stylist === "any";
+    body.innerHTML = `<h3 style="margin-top:0">${t("pickTime")} · ${nm(SERVICES.find(s => s.id === B.service))}${anyMode ? "" : " · " + nm(STYLISTS.find(s => s.id === B.stylist))}</h3>` +
+      (dayKeys.length ? `<div class="days">` + dayKeys.map((k, di) => `<div class="day"><h4>${fmt(byDay[k][0].start, { weekday: "long", month: "short", day: "numeric" })}${di === 0 ? `<span class="earliest">${t("earliest")}</span>` : ""}</h4><div class="times">` +
+        byDay[k].slice(0, 8).map((s) => `<button class="time" data-i="${slots.indexOf(s)}">${fmt(s.start, { hour: "numeric", minute: "2-digit" })}${anyMode ? ` <small>${nm(STYLISTS.find(x => x.id === s.stylist))}</small>` : ""}</button>`).join("") +
+        `</div></div>`).join("") + `</div>` : `<p>${t("noTimes")}</p>`) +
+      `<div class="waitlist" id="wl">${B.waitlisted ? t("waitDone") : `${t("waitTxt")} <button id="wlBtn">${t("waitBtn")}</button>`}</div>` + back();
+    body.querySelectorAll(".time").forEach(b => b.onclick = () => { B.slot = slots[+b.dataset.i]; go(3); });
+    const wl = document.getElementById("wlBtn"); if (wl) wl.onclick = () => { B.waitlisted = true; renderBook(); };
+  }
+  if (B.step === 3) {
+    const svc = SERVICES.find(s => s.id === B.service); const sty = STYLISTS.find(s => s.id === B.slot.stylist);
+    body.innerHTML = `<h3 style="margin-top:0">${t("details")}</h3>
+      <div class="summary"><b>${nm(svc)}</b> · ${durTxt(svc.min)} · ${svc.price}<br>${nm(sty)} · ${fmt(B.slot.start, { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}</div>
+      <div class="form">
+        <label>${t("name")}<input id="fName" autocomplete="name" value="${esc(B.name || "")}"></label>
+        <label>${t("phone")}<input id="fPhone" type="tel" autocomplete="tel" placeholder="(714) 555-0123" value="${esc(B.phone || "")}"></label>
+        <label>${t("pref")}<select id="fLang"><option>한국어</option><option>English</option><option>Español</option><option>Tiếng Việt</option><option>中文</option></select></label>
+        <label>${t("note")}<input id="fNote" placeholder="${t("notePh")}"></label>
+      </div>
+      <div class="nav-row"><button class="btn ghost sm" id="backBtn">${t("back")}</button><button class="btn" id="confirmBtn" disabled>${t("confirm")}</button></div>`;
+    document.getElementById("fLang").selectedIndex = L === "ko" ? 0 : 1;
+    const check = () => { B.name = fName.value.trim(); B.phone = fPhone.value.trim(); confirmBtn.disabled = !(B.name && B.phone.replace(/\D/g, "").length >= 10); };
+    fName.oninput = fPhone.oninput = check; check();
+    backBtn.onclick = () => go(2);
+    confirmBtn.onclick = () => { if (reserve(B.slot)) { B.done = true; renderBook(); } else { B.slot = null; go(2); } };
+  }
+  const bb = document.getElementById("back"); if (bb) bb.onclick = () => go(B.step - 1);
+}
+const back = () => `<div class="nav-row"><button class="btn ghost sm" id="back">${t("back")}</button><span></span></div>`;
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- static sections ----------
+function renderStatic() {
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.getElementById("langBtn").textContent = t("langBtn");
+  document.getElementById("menu").innerHTML = SERVICES.map(s => `<div class="item"><div><div class="n">${nm(s)}</div><div class="d">${L === "ko" ? s.name.en : s.name.ko} · ${durTxt(s.min)}</div></div>
+    <div class="r"><b>${s.price}</b><button class="btn ghost sm" data-svc="${s.id}">${t("book")}</button></div></div>`).join("");
+  document.querySelectorAll("[data-svc]").forEach(b => b.onclick = () => { B = { step: 0, service: b.dataset.svc }; go(1); });
+  document.getElementById("teamList").innerHTML = STYLISTS.map(s => `<div class="member"><div class="avatar" style="background:${COLORS[s.id]}">${s.name.en[0] === "M" ? "L" : s.name.en[0]}</div>
+    <h3>${nm(s)}</h3><p>${t("roles")[s.id]}</p><button class="btn sm" data-sty="${s.id}">${t("bookWith")(nm(s))}</button></div>`).join("");
+  document.querySelectorAll("[data-sty]").forEach(b => b.onclick = () => { B = { step: 0, stylist: b.dataset.sty }; go(0); });
+  const today = new Date().getDay();
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  document.getElementById("hours").innerHTML = order.map(d => { const h = SALON.open[d];
+    const f = (x) => { const dt = new Date(2000, 0, 1, Math.floor(x), (x % 1) * 60); return fmt(dt, { hour: "numeric", minute: "2-digit" }); };
+    return `<div class="${d === today ? "today" : ""}"><span>${t("days")[d]}</span><span>${h ? f(h[0]) + " – " + f(h[1]) : t("closed")}</span></div>`; }).join("");
+}
+document.getElementById("langBtn").onclick = () => { L = L === "ko" ? "en" : "ko"; renderStatic(); renderBook(); };
+renderStatic(); renderBook();
+
+// ---------- live AI receptionist (Vapi), configured in salon-data.js ----------
+let vapi = null, talking = false;
+function renderVoice() {
+  if (VOICE_DEMO.phone) {
+    const a = document.getElementById("aiPhone");
+    a.textContent = VOICE_DEMO.phone; a.href = "tel:" + VOICE_DEMO.phone.replace(/[^\d+]/g, "");
+  }
+  const ready = VOICE_DEMO.vapiPublicKey && VOICE_DEMO.vapiAssistantId;
+  for (const id of ["aiTalk", "fab"]) {
+    const b = document.getElementById(id);
+    b.classList.toggle("hidden-ai", !ready);
+    b.textContent = talking ? t("endTalk") : t("talk");
+    b.classList.toggle("live", talking && id === "fab");
+  }
+}
+async function toggleTalk() {
+  const st = document.getElementById("aiState");
+  if (talking) { vapi?.stop(); return; }
+  try {
+    st.textContent = t("connecting");
+    if (!vapi) {
+      const { default: Vapi } = await import("https://esm.sh/@vapi-ai/web");
+      vapi = new Vapi(VOICE_DEMO.vapiPublicKey);
+      vapi.on("call-start", () => { talking = true; st.textContent = t("live"); renderVoice(); });
+      vapi.on("call-end", () => { talking = false; st.textContent = ""; renderVoice(); });
+      vapi.on("error", (e) => { talking = false; st.textContent = "Error: " + (e?.message || e?.error?.message || "couldn't connect"); renderVoice(); });
+    }
+    await vapi.start(VOICE_DEMO.vapiAssistantId);
+  } catch (e) { st.textContent = "Error: " + (e.message || e); }
+}
+document.getElementById("aiTalk").onclick = toggleTalk;
+document.getElementById("fab").onclick = toggleTalk;
+document.getElementById("langBtn").addEventListener("click", renderVoice);
+renderVoice();
+</script>
+</body>
+</html>
