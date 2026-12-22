@@ -2,7 +2,7 @@
 
 A self-hosted AI receptionist (AGPL-3.0). It uses OpenAI's speech-to-speech Realtime model, so it sounds more natural and responds faster than most hosted services. It also connects to Google Calendar, emails summaries, and can run several businesses from one install.
 
-The Salon Bona config is ready: **`receptionist/aireceptionist/salon-bona.yaml`**. It's generated from `salon-data.js` by `node receptionist/build-prompt.js` and checked against the repo's own config validator. It's set to Korean first, plus English, Spanish, Vietnamese, Chinese and Japanese.
+The Salon Bona config is ready: **`receptionist/aireceptionist/salon-bona.yaml`**. It's generated from `web/salon-data.js` by `node receptionist/build-prompt.js` and checked against the repo's own config validator. It's set to Korean first, plus English, Spanish, Vietnamese, Chinese and Japanese.
 
 ## Vapi or AIReceptionist?
 
